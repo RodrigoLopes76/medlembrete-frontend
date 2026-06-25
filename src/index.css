@@ -1,0 +1,496 @@
+/* src/index.css */
+/* Sistema de design: "Caderno de Remédios"
+   Paleta calma e doméstica, fugindo do azul corporativo de healthtech. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Cor */
+  --verde-salvia: #5b7b6c;
+  --verde-salvia-escuro: #43594d;
+  --creme: #f7f3ea;
+  --branco-osso: #fffdf8;
+  --terracota: #c66b3d;
+  --terracota-escuro: #a8552c;
+  --grafite: #2e2c28;
+  --grafite-suave: #6b6860;
+  --linha: #e3dccb;
+  --vermelho-alerta: #b3463a;
+
+  /* Tipografia */
+  --fonte-display: 'Fraunces', serif;
+  --fonte-corpo: 'Inter', sans-serif;
+
+  /* Espaçamento */
+  --espaco-1: 0.5rem;
+  --espaco-2: 0.75rem;
+  --espaco-3: 1rem;
+  --espaco-4: 1.5rem;
+  --espaco-5: 2rem;
+  --espaco-6: 3rem;
+  --espaco-7: 4.5rem;
+
+  /* Bordas */
+  --raio-card: 14px;
+  --raio-pequeno: 8px;
+  --raio-pilula: 999px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--grafite);
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--grafite);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0; }
+
+a {
+  color: var(--verde-salvia-escuro);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--fonte-corpo);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--verde-salvia);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Componentes utilitários ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.botao:active {
+  transform: scale(0.98);
+}
+
+.botao-primario {
+  background-color: var(--verde-salvia);
+  color: var(--branco-osso);
+}
+
+.botao-primario:hover {
+  background-color: var(--verde-salvia-escuro);
+}
+
+.botao-secundario {
+  background-color: transparent;
+  color: var(--grafite);
+  border: 1.5px solid var(--linha);
+}
+
+.botao-secundario:hover {
+  border-color: var(--grafite-suave);
+}
+
+.botao-perigo {
+  background-color: transparent;
+  color: var(--vermelho-alerta);
+}
+
+.botao-perigo:hover {
+  background-color: rgba(179, 70, 58, 0.08);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: var(--espaco-4);
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--grafite-suave);
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--branco-osso);
+  color: var(--grafite);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--verde-salvia);
+}
+
+.erro-texto {
+  color: var(--vermelho-alerta);
+  font-size: 0.875rem;
+}
+
+.cartao {
+  background-color: var(--branco-osso);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  padding: var(--espaco-4);
+}
+
+/* ---------- Pílula de horário (elemento de assinatura) ---------- */
+
+.pilula-horario {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--raio-pilula);
+  background-color: var(--creme);
+  border: 1.5px solid var(--terracota);
+  color: var(--terracota-escuro);
+  font-weight: 600;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cartão de medicamento ---------- */
+
+.cartao-medicamento {
+  background-color: var(--branco-osso);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  padding: var(--espaco-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  transition: border-color 0.15s ease;
+}
+
+.cartao-medicamento:hover {
+  border-color: var(--verde-salvia);
+}
+
+.cartao-medicamento-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espaco-3);
+}
+
+.cartao-medicamento-dosagem {
+  color: var(--grafite-suave);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.cartao-medicamento-acoes {
+  display: flex;
+  gap: var(--espaco-2);
+  flex-shrink: 0;
+}
+
+.botao-icone {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--verde-salvia-escuro);
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--raio-pequeno);
+}
+
+.botao-icone:hover {
+  background-color: var(--creme);
+}
+
+.botao-icone-perigo {
+  color: var(--vermelho-alerta);
+}
+
+.cartao-medicamento-horarios {
+  display: flex;
+  gap: var(--espaco-2);
+  flex-wrap: wrap;
+}
+
+.cartao-medicamento-observacoes {
+  color: var(--grafite-suave);
+  font-size: 0.9rem;
+  font-style: italic;
+  border-top: 1px solid var(--linha);
+  padding-top: var(--espaco-2);
+}
+
+/* ---------- Marca / Cabeçalho ---------- */
+
+.cabecalho-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.cabecalho-marca-centrado {
+  justify-content: center;
+  margin-bottom: var(--espaco-2);
+}
+
+.cabecalho-marca-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--raio-pequeno);
+  background-color: var(--verde-salvia);
+  color: var(--branco-osso);
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espaco-3) var(--espaco-5);
+  background-color: var(--branco-osso);
+  border-bottom: 1px solid var(--linha);
+}
+
+.cabecalho-usuario {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  font-size: 0.95rem;
+  color: var(--grafite-suave);
+}
+
+/* ---------- Páginas de autenticação ---------- */
+
+.pagina-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-4);
+}
+
+.cartao-auth {
+  background-color: var(--branco-osso);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  padding: var(--espaco-6);
+  width: 100%;
+  max-width: 420px;
+}
+
+.subtitulo-auth {
+  text-align: center;
+  color: var(--grafite-suave);
+  margin-bottom: var(--espaco-5);
+}
+
+.botao-largura-total {
+  width: 100%;
+}
+
+.rodape-auth {
+  text-align: center;
+  margin-top: var(--espaco-4);
+  font-size: 0.9rem;
+  color: var(--grafite-suave);
+}
+
+/* ---------- Painel ---------- */
+
+.conteudo-painel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espaco-5);
+}
+
+.conteudo-painel-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-5);
+}
+
+.texto-suave {
+  color: var(--grafite-suave);
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+}
+
+.grade-medicamentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--espaco-4);
+}
+
+.estado-vazio {
+  text-align: center;
+  padding: var(--espaco-7) var(--espaco-4);
+  border: 1.5px dashed var(--linha);
+  border-radius: var(--raio-card);
+}
+
+.estado-vazio p:first-child {
+  font-family: var(--fonte-display);
+  font-size: 1.2rem;
+  margin-bottom: var(--espaco-1);
+}
+
+.carregando-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--grafite-suave);
+}
+
+/* ---------- Modal / formulário de medicamento ---------- */
+
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(46, 44, 40, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-4);
+  z-index: 50;
+}
+
+.cartao-modal {
+  background-color: var(--branco-osso);
+  border-radius: var(--raio-card);
+  padding: var(--espaco-5);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cartao-modal h2 {
+  margin-bottom: var(--espaco-4);
+}
+
+.lista-horarios-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-2);
+}
+
+.linha-horario-formulario {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.linha-horario-formulario input[type='time'] {
+  flex: 1;
+}
+
+.botao-adicionar-horario {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.formulario-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-4);
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 600px) {
+  .cabecalho {
+    padding: var(--espaco-3) var(--espaco-4);
+  }
+
+  .conteudo-painel {
+    padding: var(--espaco-4);
+  }
+
+  .conteudo-painel-cabecalho {
+    flex-direction: column;
+  }
+
+  .conteudo-painel-cabecalho button {
+    width: 100%;
+  }
+
+  .grade-medicamentos {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-auth {
+    padding: var(--espaco-5);
+  }
+
+  .formulario-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .formulario-acoes button {
+    width: 100%;
+  }
+}
